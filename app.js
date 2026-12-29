@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s),rail=$('.rail'),items=[...rail.children],cards=items.map(l=>l.firstElementChild),pics=cards.map(c=>c.firstElementChild),N=items.length;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:900px) and (hover:hover)');
 const TG='https://t.me/Brainlook_Production?text=',START=4;
+const theme=$('meta[name=theme-color]');
 const mod=(a,n)=>((a%n)+n)%n,wrap=d=>mod(d+N/2,N)-N/2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),soft=t=>t*t*(3-2*t);
 const rgb=items.map(l=>l.dataset.bg.match(/\w\w/g).map(h=>parseInt(h,16)));
 
@@ -36,7 +37,8 @@ const draw=()=>{const u=fan.x,g=grab.x;
       [...b.children].forEach((e,j)=>{const q=soft(clamp(t*1.7-.7*j/n,0,1));e.style.transform=`translateY(${((d>0?1-q:-q)*104).toFixed(1)}%)`})}
     const f=marks[i].firstElementChild,h=Math.exp(-a*a*.9);f.style.transform=`scaleY(${(.36+.64*h).toFixed(3)})`;f.style.opacity=(.55+.45*h).toFixed(3)});
   const i=Math.floor(p),t=soft(p-i),A=rgb[mod(i,N)],B=rgb[mod(i+1,N)];C=A.map((c,j)=>c+(B[j]-c)*t),L=(.299*C[0]+.587*C[1]+.114*C[2])/255,q=soft(clamp((L-.52)/.08,0,1));
-  document.body.style.backgroundColor=`rgb(${C.map(Math.round)})`;document.body.style.color=`rgb(${[251-222*q,248-221*q,243-217*q].map(Math.round)})`;
+  // полоска браузера над страницей красится тем же цветом и в том же кадре
+  const bg='#'+C.map(c=>Math.round(c).toString(16).padStart(2,'0')).join('');document.body.style.backgroundColor=bg;if(theme.content!==bg)theme.content=bg;document.body.style.color=`rgb(${[251-222*q,248-221*q,243-217*q].map(Math.round)})`;
   const n=mod(Math.round(p),N);if(n!==now)pick(n)};
 
 const tick=t=>{raf=0;const dt=clamp((t-last)/1000,.001,.25);last=t;let busy=false;const p0=p;
@@ -49,8 +51,7 @@ const tick=t=>{raf=0;const dt=clamp((t-last)/1000,.001,.25);last=t;let busy=fals
   draw();if(busy)wake2();else rest()};
 const wake2=()=>raf=requestAnimationFrame(tick);
 
-const pick=n=>{const first=now<0;now=n;const {id,name,bg}=items[n].dataset;
-  $('meta[name=theme-color]').content=bg;
+const pick=n=>{const first=now<0;now=n;const {id,name}=items[n].dataset;
   items.forEach((l,i)=>{l.classList.toggle('now',i===n);cards[i].tabIndex=i===n?0:-1;marks[i].ariaCurrent=i===n?'true':null});
   $('.say').textContent=name;$('#open').href=cards[n].href;$('#order').href=TG+encodeURIComponent(`Здравствуйте, хочу сайт-приглашение как «${name}»`);
   if(!first&&(hand?.touch||scrub?.touch))navigator.vibrate?.(7);still()};
