@@ -1,0 +1,9 @@
+/* Involve. Автор: Stefan Peev. Лицензия: SIL Open Font License 1.1. Источник: https://github.com/StefanPeev/Involve
+   Подключение: font-family:"Involve","Involve Fallback",Arial,sans-serif;
+   Fallback: запасной системный шрифт тех же размеров, чтобы текст не прыгал, пока грузится основной. */
+@font-face{font-family:"Involve";src:url("web/Involve-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Involve";src:url("web/Involve-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Involve";src:url("web/Involve-Oblique.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Involve";src:url("web/Involve-SemiBoldOblique.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Involve Fallback";src:local("Arial"),local("Roboto");font-weight:100 500;size-adjust:109.0%;ascent-override:73.4%;descent-override:18.4%;line-gap-override:30.3%}
+@font-face{font-family:"Involve Fallback";src:local("Arial Bold"),local("Roboto Bold");font-weight:600 900;size-adjust:102.4%;ascent-override:78.1%;descent-override:19.5%;line-gap-override:32.2%}

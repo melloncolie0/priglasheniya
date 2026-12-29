@@ -1,0 +1,7 @@
+/* Vela Sans. Автор: Ravid Balaliev на основе Manrope. Лицензия: SIL Open Font License 1.1. Источник: https://fontesk.com/vela-sans-typeface/
+   Подключение: font-family:"Vela Sans","Vela Sans Fallback",Arial,sans-serif;
+   Fallback: запасной системный шрифт тех же размеров, чтобы текст не прыгал, пока грузится основной. */
+@font-face{font-family:"Vela Sans";src:url("web/VelaSans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Vela Sans";src:url("web/VelaSans-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Vela Sans Fallback";src:local("Arial"),local("Roboto");font-weight:100 500;size-adjust:101.5%;ascent-override:105.0%;descent-override:29.6%;line-gap-override:0.0%}
+@font-face{font-family:"Vela Sans Fallback";src:local("Arial Bold"),local("Roboto Bold");font-weight:600 900;size-adjust:98.4%;ascent-override:108.3%;descent-override:30.5%;line-gap-override:0.0%}
